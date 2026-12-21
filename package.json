@@ -1,0 +1,12 @@
+{
+  "name": "gravo-ecosystem",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:corporate": "npm run dev -w apps/corporate",
+    "dev:crest": "npm run dev -w apps/the-crest",
+    "build:corporate": "npm run build -w apps/corporate",
+    "build:crest": "npm run build -w apps/the-crest",
+    "build": "npm run build -w apps/corporate && npm run build -w apps/the-crest"
+  }
+}
