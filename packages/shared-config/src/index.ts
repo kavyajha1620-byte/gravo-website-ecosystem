@@ -15,7 +15,7 @@ export const company = {
   whatsapp: "919709969699",
   // Email intentionally omitted: client-supplied email was incomplete. Do not invent.
   email: "",
-  website: "https://gravobuildcon.in",
+  website: "https://gravo-corporate.vercel.app/",
 } as const;
 
 export type Project = {
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     tagline: "CREATING LEGACIES",
     propertyType: "Residential Apartments",
     configurations: ["2 BHK", "3 BHK"],
-    startingPrice: "₹65 Lakhs onwards",
+    startingPrice: "₹65 Lakh Onwards",
     status: "Under Construction",
     towerCount: 1,
     buildingStructure: "G+4",

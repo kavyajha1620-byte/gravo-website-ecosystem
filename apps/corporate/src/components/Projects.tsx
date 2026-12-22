@@ -80,8 +80,8 @@ export function Projects() {
                       <p className="text-[15px] text-ink font-medium">{p.buildingStructure}, {p.towerCount} Tower</p>
                     </div>
                     <div>
-                      <p className="text-[10px] tracking-[0.16em] uppercase text-stone mb-1.5">Location</p>
-                      <p className="text-[15px] text-ink font-medium flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-stone" />To be verified</p>
+                      <p className="text-[10px] tracking-[0.16em] uppercase text-stone mb-1.5">Status</p>
+                      <p className="text-[15px] text-ink font-medium">{p.status}</p>
                     </div>
                   </div>
                 </div>

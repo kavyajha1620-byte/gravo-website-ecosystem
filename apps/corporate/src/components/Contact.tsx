@@ -57,8 +57,8 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-sand section-pad">
-      <div className="container-wide">
+    <section id="contact" className="bg-sand section-pad scroll-mt-24">
+      <div id="book-visit" className="scroll-mt-28" /><div className="container-wide">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           <div className="lg:col-span-5">
             <Reveal>

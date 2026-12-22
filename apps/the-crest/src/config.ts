@@ -9,11 +9,11 @@ export const brand = {
   assets: {
     // OFFICIAL: use the actual project building render supplied by the client.
     heroBuilding: '/assets/images/building.jpeg',
-    // Official logos (placeholders until supplied). When provided, drop files at these paths.
-    gravoLogo: '', // e.g. '/assets/images/gravo-logo.svg'
-    crestLogo: '', // e.g. '/assets/images/crest-logo.svg'
-    // Official RERA assets (placeholders until supplied by client)
-    reraQr: '', // e.g. '/assets/images/rera-qr.png'  — MUST be the exact standalone QR image
+    // Official logos (supplied by client).
+    gravoLogo: '/assets/images/gravo-logo.png',
+    crestLogo: '', // e.g. '/assets/images/crest-logo.svg' (official Crest logo not supplied)
+    // Official RERA assets (QR supplied by client). Poster/brochure still pending.
+    reraQr: '/assets/images/rera-qr.jpeg', // EXACT client-supplied QR image. Do not regenerate/replace.
     reraPoster: '', // e.g. '/assets/images/rera-poster.jpg'
     brochure: '', // e.g. '/assets/documents/crest-brochure.pdf'
   },
@@ -54,8 +54,8 @@ export const brand = {
     locationMap: '/assets/images/location-map.jpg',
   },
   links: {
-    corporate: 'https://gravobuildcon.in',
-    crest: 'https://thecrest.gravobuildcon.in',
+    corporate: 'https://gravo-corporate.vercel.app/',
+    crest: 'https://gravo-the-crest.vercel.app/',
     // Local dev convenience: when running separately, corporate may be on a different port.
     // The actual deployed URL is in shared config.
     corporateLocal: 'http://localhost:5173',

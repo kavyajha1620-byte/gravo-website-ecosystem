@@ -37,10 +37,10 @@ export function About() {
             <Reveal delay={0.1}>
               <div className="mt-8 space-y-5 text-[15px] leading-[1.9] text-[#4E4945] max-w-[520px]">
                 <p>
-                  GRAVO BUILDCON INDIA PRIVATE LIMITED is a real estate development company driven by a belief that homes should be more than structures &mdash; they should be thoughtful environments that elevate everyday living.
+                  GRAVO BUILDCON INDIA PRIVATE LIMITED is a real estate development company focused on creating contemporary residential spaces shaped by thoughtful planning and modern design.
                 </p>
                 <p>
-                  With a focus on contemporary architecture, careful planning, and enduring quality, we shape residential spaces that feel modern, comfortable, and meaningful. Every project we undertake is guided by a simple idea: to create places people are proud to call home.
+                  Our work is guided by a clear, practical approach: build with care, communicate transparently, and deliver homes that feel comfortable, refined, and meaningful for the people who live in them.
                 </p>
               </div>
             </Reveal>
