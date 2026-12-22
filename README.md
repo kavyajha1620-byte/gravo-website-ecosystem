@@ -7,6 +7,19 @@ Fresh, independently deployable frontend websites for:
 
 Built with React, Vite, TypeScript, Tailwind CSS, Framer Motion, and Lucide icons.
 
+## Live Deployment & Repository
+
+- GitHub: https://github.com/kavyajha1620-byte/gravo-website-ecosystem
+- Corporate website: https://gravo-corporate.vercel.app
+- GRAVO THE CREST website: https://gravo-the-crest.vercel.app
+
+Both Vercel projects are connected to the GitHub repository and auto-deploy from `main`:
+
+| Vercel Project | Build Command | Output Directory |
+| --- | --- | --- |
+| `gravo-corporate` | `npm run build:corporate` | `apps/corporate/dist` |
+| `gravo-the-crest` | `npm run build:crest` | `apps/the-crest/dist` |
+
 ## Structure
 
 ```text
