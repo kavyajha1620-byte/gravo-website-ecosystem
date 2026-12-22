@@ -54,7 +54,7 @@ export const projects: Project[] = [
     reraNumber: "BRERAP207035031226120531E00",
     reraRegistrationDate: "03-12-2026",
     projectEndDate: "12-05-2031",
-    projectUrl: "https://thecrest.gravobuildcon.in",
+    projectUrl: "https://gravo-the-crest.vercel.app/",
     description:
       "A contemporary residential address offering thoughtfully planned 2 and 3 BHK residences, designed for elevated everyday living.",
     locationNote:
