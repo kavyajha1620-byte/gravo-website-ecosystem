@@ -1,14 +1,13 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+﻿import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, MapPin, ChevronDown } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { brand } from '../config'
 
 export function Hero() {
   const reduce = useReducedMotion()
-  const p = brand.project
   const frameRef = useRef<HTMLDivElement>(null)
   const bgRef = useRef<HTMLDivElement>(null)
-  const buildingRef = useRef<HTMLImageElement>(null)
+  const buildingRef = useRef<HTMLDivElement>(null)
   const typeRef = useRef<HTMLDivElement>(null)
   const cardARef = useRef<HTMLDivElement>(null)
   const cardBRef = useRef<HTMLDivElement>(null)
@@ -37,7 +36,7 @@ export function Hero() {
       c.x += (t.x - c.x) * 0.075
       c.y += (t.y - c.y) * 0.075
       set(bgRef.current, c.x * -8, c.y * -6, 1.04)
-      if (buildingRef.current) buildingRef.current.style.transform = `translate3d(${c.x * -14}px, ${c.y * -10}px, 0) scale(1.035)`
+      if (buildingRef.current) buildingRef.current.style.transform = `translate3d(${c.x * -14}px, ${c.y * -10}px, 0) scale(1)`
       set(typeRef.current, c.x * 10, c.y * 6)
       set(cardARef.current, c.x * 18, c.y * -14)
       set(cardBRef.current, c.x * -16, c.y * 12)
@@ -62,26 +61,41 @@ export function Hero() {
     <section id="home" className="bg-taupe px-3 sm:px-5 md:px-8 pt-[76px] sm:pt-[84px] pb-3 sm:pb-5">
       <div ref={frameRef} className="relative mx-auto w-full max-w-[1680px] min-h-[760px] sm:min-h-[840px] lg:min-h-[940px] rounded-[20px] sm:rounded-[26px] overflow-hidden border border-white/30 shadow-[0_30px_100px_rgba(26,24,22,0.22)] bg-[#8C837A]">
         <motion.div ref={bgRef} className="absolute inset-[-4%] will-change-transform" style={reduce ? undefined : { y: scrollY }}>
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_25%,#7A7168_0%,#4A4542_55%,#2A2725_100%)]" />
+          <img src={brand.media.heroPoster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover scale-110 blur-2xl opacity-60" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_25%,#7A7168_0%,#4A4542_55%,#2A2725_100%)] opacity-70" />
         </motion.div>
 
         <div className="absolute inset-0 overflow-hidden">
-          <motion.img
+          <motion.div
             ref={buildingRef}
-            src={brand.assets.heroBuilding}
-            alt="GRAVO THE CREST — official project building render, contemporary G+4 residential elevation"
-            className="h-full w-full object-cover object-[center_42%] will-change-transform"
+            className="absolute inset-0 flex items-center justify-center will-change-transform"
             style={reduce ? undefined : { scale: scrollScale }}
-            initial={reduce ? undefined : { scale: 1.08, opacity: 0.92 }}
-            animate={reduce ? undefined : { scale: 1.035, opacity: 1 }}
+            initial={reduce ? undefined : { scale: 1.06, opacity: 0.92 }}
+            animate={reduce ? undefined : { scale: 1, opacity: 1 }}
             transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
-            
-            decoding="async"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/10" />
-          <div className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#1A1816]/78 via-[#1A1816]/28 to-transparent" />
-          <div className="absolute inset-y-0 left-0 w-[45%] bg-gradient-to-r from-[#1A1816]/28 to-transparent hidden lg:block" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_55%_35%,transparent_20%,rgba(0,0,0,0.22)_100%)]" />
+          >
+            <div className="relative h-full w-full flex items-center justify-center">
+              <img src={brand.media.heroPoster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-35" />
+              <div className="relative h-[82%] sm:h-[86%] lg:h-[88%] aspect-[9/16] max-w-[92vw] rounded-[10px] sm:rounded-[14px] overflow-hidden border border-white/15 shadow-[0_20px_80px_rgba(0,0,0,0.35)] bg-[#1A1816]">
+                <video
+                  className="h-full w-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster={brand.media.heroPoster}
+                  aria-label="GRAVO THE CREST building exterior at dusk, cinematic video"
+                >
+                  <source src={brand.media.heroVideo} type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/10 pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#1A1816]/78 via-[#1A1816]/28 to-transparent pointer-events-none" />
+          <div className="absolute inset-y-0 left-0 w-[45%] bg-gradient-to-r from-[#1A1816]/28 to-transparent hidden lg:block pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_55%_35%,transparent_20%,rgba(0,0,0,0.22)_100%)] pointer-events-none" />
         </div>
 
         <div ref={typeRef} className="absolute inset-0 pointer-events-none select-none overflow-hidden will-change-transform" aria-hidden="true">
@@ -90,9 +104,9 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <div className="relative z-10 flex flex-col justify-between min-h-[760px] sm:min-h-[840px] lg:min-h-[940px] px-5 sm:px-8 md:px-10 lg:px-14 pt-10 sm:pt-14 lg:pt-16 pb-7 sm:pb-9">
+        <div className="relative z-10 flex flex-col justify-between min-h-[760px] sm:min-h-[840px] lg:min-h-[940px] px-5 sm:px-8 md:px-10 lg:px-14 pt-10 sm:pt-14 lg:pt-16 pb-7 sm:pb-9 pointer-events-none">
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-6">
-            <div className="max-w-[700px] pt-8 sm:pt-14 lg:pt-24">
+            <div className="max-w-[700px] pt-8 sm:pt-14 lg:pt-24 pointer-events-auto">
               <motion.div className="flex items-center gap-4 mb-7" {...rise(0.2)}>
                 <span className="inline-block h-px w-10 bg-white/45" />
                 <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.34em] uppercase text-white/78">Gravo Buildcon India Private Limited</p>
@@ -122,18 +136,21 @@ export function Hero() {
                   BOOK A SITE VISIT
                 </a>
               </motion.div>
+              <motion.p className="mt-4 text-[10px] text-white/45 tracking-[0.08em]" {...fade(0.9)}>Visual: project exterior video (artist's impression / project media).</motion.p>
             </div>
 
-            <motion.div className="hidden lg:flex flex-col items-end gap-5 pt-10 xl:pt-14 shrink-0" {...fade(0.55)}>
+            <motion.div className="hidden lg:flex flex-col items-end gap-5 pt-10 xl:pt-14 shrink-0 pointer-events-auto" {...fade(0.55)}>
               <div className="flex items-start gap-5">
                 <div ref={cardARef} className="group relative w-[210px] xl:w-[250px] aspect-[4/5] rounded-[14px] overflow-hidden border border-white/45 shadow-[0_18px_50px_rgba(0,0,0,0.28)] bg-[#D9D1C8] will-change-transform mt-10">
-                  <img src={brand.images.heroExterior} alt="Contemporary residential architecture - representative visual" className="h-full w-full object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" loading="lazy" />
+                  <video className="h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={brand.media.heroPoster} aria-label="GRAVO THE CREST facade with oval windows">
+                    <source src={brand.media.exteriorFacade} type="video/mp4" />
+                  </video>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-3.5 text-[9px] font-semibold tracking-[0.2em] uppercase text-white/92">Architecture</span>
                 </div>
                 <div className="flex flex-col gap-5">
                   <div ref={cardBRef} className="group relative w-[220px] xl:w-[270px] aspect-[4/3] rounded-[14px] overflow-hidden border border-white/45 shadow-[0_18px_50px_rgba(0,0,0,0.28)] bg-[#D9D1C8] will-change-transform">
-                    <img src={brand.images.interiorLiving} alt="Luxury residential interior - representative visual" className="h-full w-full object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" loading="lazy" />
+                    <img src={brand.media.livingPhoto} alt="GRAVO THE CREST living and dining interior (project visual)" className="h-full w-full object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" loading="lazy" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                     <span className="absolute bottom-3 left-3.5 text-[9px] font-semibold tracking-[0.2em] uppercase text-white/92">Interiors</span>
                   </div>
@@ -158,7 +175,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <div className="mt-12 lg:mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+          <div className="mt-12 lg:mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-8 pointer-events-auto">
             <motion.div className="max-w-[360px]" {...rise(0.78)}>
               <p className="text-[14px] sm:text-[15px] leading-[1.85] text-white/82 font-light">
                 <span className="text-white/55 font-serif text-[30px] leading-none align-[-5px] mr-1">&ldquo;</span>
@@ -184,7 +201,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <motion.div className="lg:hidden mt-8 max-w-[440px]" {...rise(0.82)}>
+          <motion.div className="lg:hidden mt-8 max-w-[440px] pointer-events-auto" {...rise(0.82)}>
             <div className="bg-[#FBF9F7]/96 backdrop-blur-sm text-ink rounded-[14px] p-5 sm:p-6 shadow-[0_20px_60px_rgba(0,0,0,0.20)] border border-white/80">
               <p className="text-[9px] font-semibold tracking-[0.24em] uppercase text-stone mb-2">The Project</p>
               <h2 className="font-serif text-[32px] leading-[1.02] text-ink">Gravo <span className="italic">The Crest</span></h2>
@@ -204,29 +221,29 @@ export function Hero() {
         </div>
 
         <div className="lg:hidden absolute right-3 sm:right-5 top-[108px] sm:top-[120px] z-10 pointer-events-none flex flex-col gap-3" aria-hidden="true">
-          <motion.div className="w-[112px] sm:w-[140px] aspect-[4/5] rounded-[10px] overflow-hidden border border-white/45 shadow-[0_12px_30px_rgba(0,0,0,0.25)] rotate-[3deg]" {...(reduce ? {} : { initial: { opacity: 0, x: 20 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] } })}>
-            <img src={brand.images.heroExterior} alt="" className="h-full w-full object-cover" loading="lazy" />
+          <motion.div className="w-[112px] sm:w-[140px] aspect-[4/5] rounded-[10px] overflow-hidden border border-white/45 shadow-[0_12px_30px_rgba(0,0,0,0.25)] rotate-[3deg] bg-black" {...(reduce ? {} : { initial: { opacity: 0, x: 20 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] } })}>
+            <video className="h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={brand.media.heroPoster}><source src={brand.media.exteriorFacade} type="video/mp4" /></video>
           </motion.div>
           <motion.div className="w-[112px] sm:w-[140px] aspect-[4/3] rounded-[10px] overflow-hidden border border-white/45 shadow-[0_12px_30px_rgba(0,0,0,0.25)] -rotate-[2deg] -translate-x-4" {...(reduce ? {} : { initial: { opacity: 0, x: 20 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.9, delay: 0.85, ease: [0.16, 1, 0.3, 1] } })}>
-            <img src={brand.images.interiorLiving} alt="" className="h-full w-full object-cover" loading="lazy" />
+            <img src={brand.media.livingPhoto} alt="" className="h-full w-full object-cover" loading="lazy" />
           </motion.div>
         </div>
       </div>
 
       <div className="lg:hidden mx-auto w-full max-w-[1680px] mt-4 px-0.5">
         <div className="grid grid-cols-2 gap-3">
-          <div className="relative aspect-[4/3.5] rounded-[12px] overflow-hidden border border-[#D8CFC4] shadow-soft bg-[#D9D1C8]">
-            <img src={brand.images.heroExterior} alt="Contemporary residential architecture - representative visual" className="h-full w-full object-cover" loading="lazy" />
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent" />
+          <div className="relative aspect-[4/5] rounded-[12px] overflow-hidden border border-[#D8CFC4] shadow-soft bg-[#1A1816]">
+            <video className="h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={brand.media.heroPoster} aria-label="GRAVO THE CREST facade video"><source src={brand.media.exteriorFacade} type="video/mp4" /></video>
+            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent" />
             <span className="absolute bottom-2.5 left-3 text-[9px] font-semibold tracking-[0.18em] uppercase text-white/92">Architecture</span>
           </div>
-          <div className="relative aspect-[4/3.5] rounded-[12px] overflow-hidden border border-[#D8CFC4] shadow-soft bg-[#D9D1C8]">
-            <img src={brand.images.interiorLiving} alt="Luxury residential interior - representative visual" className="h-full w-full object-cover" loading="lazy" />
+          <div className="relative aspect-[4/5] rounded-[12px] overflow-hidden border border-[#D8CFC4] shadow-soft bg-[#D9D1C8]">
+            <img src={brand.media.livingPhoto} alt="GRAVO THE CREST living and dining interior" className="h-full w-full object-cover" loading="lazy" />
             <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent" />
             <span className="absolute bottom-2.5 left-3 text-[9px] font-semibold tracking-[0.18em] uppercase text-white/92">Interiors</span>
           </div>
         </div>
-        <p className="mt-2 text-[10px] text-stone px-1">Representative architectural and interior visuals. Actual project details and specifications are as stated on this page.</p>
+        <p className="mt-2 text-[10px] text-stone px-1">Project media shown. Renders/visuals are artist's impression where applicable.</p>
       </div>
     </section>
   )

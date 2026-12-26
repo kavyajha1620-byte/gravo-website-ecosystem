@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+﻿import { ArrowUpRight } from 'lucide-react'
 import { Reveal, RevealImage } from './Reveal'
 import { brand } from '../config'
 
@@ -12,26 +12,31 @@ export function Introduction() {
     <section id="about" className="bg-ivory section-pad border-t border-[#DDD4C9]">
       <div className="container-wide">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
-          {/* Left image */}
           <RevealImage className="lg:col-span-5 order-2 lg:order-1">
             <div className="relative">
-              <div className="aspect-[4/5] rounded-[6px] overflow-hidden bg-[#D9D1C8]">
-                <img
-                  src={brand.assets.heroBuilding}
-                  alt="GRAVO THE CREST building exterior"
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
+              <div className="aspect-[4/5] rounded-[6px] overflow-hidden bg-[#1A1816] border border-[#D8D0C5]">
+                <img src={brand.media.heroPoster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover blur-xl opacity-35 scale-110" />
+                <video
+                  className="relative h-full w-full object-contain"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster={brand.media.heroPoster}
+                  aria-label="Entrance walk-through at GRAVO THE CREST"
+                >
+                  <source src={brand.media.entrance} type="video/mp4" />
+                </video>
               </div>
-              {/* small overlay detail card */}
               <div className="absolute -bottom-5 -right-3 sm:-right-6 bg-taupe/90 backdrop-blur-sm border border-white/60 px-5 py-4 rounded-[4px] shadow-soft max-w-[220px]">
                 <p className="font-serif text-[28px] leading-none text-ink">G+4</p>
                 <p className="mt-2 text-[10px] tracking-[0.2em] uppercase text-stone">A singular tower, thoughtfully composed</p>
               </div>
+              <p className="mt-3 text-[10px] text-stone">Project media (artist's impression / representative visual where applicable).</p>
             </div>
           </RevealImage>
 
-          {/* Right content */}
           <div className="lg:col-span-6 lg:col-start-7 order-1 lg:order-2 lg:pb-10">
             <Reveal>
               <p className="label flex items-center gap-4 mb-6">
@@ -74,7 +79,6 @@ export function Introduction() {
           </div>
         </div>
 
-        {/* Bottom quote strip */}
         <Reveal delay={0.1} className="mt-20 lg:mt-24">
           <div className="border-t border-[#D8D0C5] pt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <p className="font-serif text-[22px] sm:text-[26px] leading-[1.5] text-[#3E3A36] max-w-[720px]">

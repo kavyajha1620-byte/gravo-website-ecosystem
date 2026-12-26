@@ -1,4 +1,4 @@
-import { Reveal, RevealImage } from './Reveal'
+﻿import { Reveal, RevealImage } from './Reveal'
 import { brand } from '../config'
 
 export function Architecture() {
@@ -48,31 +48,27 @@ export function Architecture() {
 
           <div className="lg:col-span-5 flex flex-col gap-5 lg:gap-6">
             <RevealImage delay={0.1} className="flex-1">
-              <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] rounded-[6px] overflow-hidden bg-[#3A3734]">
-                <img
-                  src={brand.images.arch1}
-                  alt="Contemporary architectural facade detail - representative image"
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
+              <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full min-h-[320px] rounded-[6px] overflow-hidden bg-[#121110]">
+                <img src={brand.media.heroPoster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover blur-xl opacity-35 scale-110" />
+                <video className="relative h-full w-full object-contain" autoPlay muted loop playsInline preload="metadata" poster={brand.media.heroPoster} aria-label="GRAVO THE CREST facade with oval windows">
+                  <source src={brand.media.exteriorFacade} type="video/mp4" />
+                </video>
                 <div className="absolute bottom-4 left-4">
                   <span className="inline-flex bg-black/30 backdrop-blur-sm text-white/85 text-[10px] tracking-[0.14em] uppercase px-3 py-1.5 rounded-[3px]">
-                    Representative image
+                    Project media (artist's impression)
                   </span>
                 </div>
               </div>
             </RevealImage>
             <RevealImage delay={0.15} className="flex-1">
-              <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] rounded-[6px] overflow-hidden bg-[#3A3734]">
-                <img
-                  src={brand.images.arch2}
-                  alt="Modern residential architecture - representative image"
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
+              <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full min-h-[320px] rounded-[6px] overflow-hidden bg-[#121110]">
+                <img src={brand.media.heroPoster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover blur-xl opacity-35 scale-110" />
+                <video className="relative h-full w-full object-contain" autoPlay muted loop playsInline preload="metadata" poster={brand.media.heroPoster} aria-label="Arrival and entrance view at GRAVO THE CREST">
+                  <source src={brand.media.entrance} type="video/mp4" />
+                </video>
                 <div className="absolute bottom-4 left-4">
                   <span className="inline-flex bg-black/30 backdrop-blur-sm text-white/85 text-[10px] tracking-[0.14em] uppercase px-3 py-1.5 rounded-[3px]">
-                    Representative image
+                    Project media (artist's impression)
                   </span>
                 </div>
               </div>

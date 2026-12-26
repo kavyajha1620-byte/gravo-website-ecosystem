@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { X, ZoomIn, FileImage, ArrowUpRight } from 'lucide-react'
+﻿import { useState } from 'react'
+import { X, ZoomIn, FileImage, ArrowUpRight, Play } from 'lucide-react'
 import { Reveal } from './Reveal'
 import { brand } from '../config'
 
@@ -8,7 +8,6 @@ type Plan = {
   label: string
   title: string
   note: string
-  // When official plans are provided, set image to the asset path.
   image: string
 }
 
@@ -29,9 +28,25 @@ const plans: Plan[] = [
   },
 ]
 
+const walkthroughs = [
+  {
+    title: 'Flat 01 | 3 BHK',
+    src: brand.media.flat01,
+    poster: brand.media.heroPoster,
+    note: 'Full walkthrough of Flat 01 (3 BHK).',
+  },
+  {
+    title: 'Flat 02 | 3 BHK',
+    src: brand.media.flat02,
+    poster: brand.media.heroPoster,
+    note: 'Full walkthrough of Flat 02 (3 BHK).',
+  },
+]
+
 export function FloorPlans() {
   const [active, setActive] = useState<Plan['id']>('2bhk')
   const [lightbox, setLightbox] = useState<string | null>(null)
+  const [playing, setPlaying] = useState<Record<string, boolean>>({})
   const current = plans.find((p) => p.id === active)!
 
   return (
@@ -47,133 +62,175 @@ export function FloorPlans() {
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-serif text-[clamp(34px,4.5vw,60px)] leading-[1] tracking-[-0.02em] text-ink">
-                Planned with
-                <span className="block italic text-[#6E665E]">purpose.</span>
+                Spaces that
+                <span className="block italic text-[#6E665E]">make sense.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-[15px] leading-[1.9] text-[#4E4945] max-w-[360px]">
-                Explore the layout of each residence. Official floor plans will be added here as soon as they are released by the developer.
+                Explore the planning behind each residence. Official floor plan drawings will be added from the client brochure, alongside walkthrough videos of sample flats.
               </p>
             </Reveal>
 
             <Reveal delay={0.15}>
-              <div className="mt-10 flex flex-col gap-3">
+              <div className="mt-8 flex gap-3">
                 {plans.map((p) => (
                   <button
                     key={p.id}
                     onClick={() => setActive(p.id)}
-                    className={[
-                      'flex items-center justify-between gap-4 px-5 py-4 rounded-[4px] border text-left transition-all duration-250',
+                    className={`px-6 py-3 rounded-[4px] text-[13px] font-medium tracking-[0.02em] border transition-all duration-300 ${
                       active === p.id
                         ? 'bg-ink text-white border-ink'
-                        : 'bg-transparent text-ink border-[#CFC6BB] hover:border-[#AFA79D]',
-                    ].join(' ')}
+                        : 'bg-transparent text-ink border-[#CFC6BB] hover:border-ink'
+                    }`}
                   >
-                    <span>
-                      <span className="block text-[14px] font-medium">{p.title}</span>
-                      <span className={`block text-[11px] mt-1 ${active === p.id ? 'text-white/65' : 'text-stone'}`}>
-                        Gravo The Crest
-                      </span>
-                    </span>
-                    <ArrowUpRight className={`h-4 w-4 shrink-0 ${active === p.id ? 'text-white/70' : 'text-stone'}`} />
+                    {p.label}
                   </button>
                 ))}
               </div>
             </Reveal>
 
             <Reveal delay={0.2}>
-              <p className="mt-8 text-[12px] leading-[1.8] text-stone">
-                Note: This section is ready for official floor-plan integration. No dimensions or layouts are invented.
-              </p>
+              <div className="mt-10 pt-8 border-t border-[#D8D0C5]">
+                <p className="font-serif text-[28px] text-ink">{current.title}</p>
+                <p className="mt-3 text-[14px] leading-[1.85] text-stone max-w-[340px]">{current.note}</p>
+                <a
+                  href="#enquire"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    document.querySelector('#enquire')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }}
+                  className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium text-ink border-b border-ink/30 pb-1 hover:border-ink transition-colors"
+                >
+                  Request detailed plan
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
             </Reveal>
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">
             <Reveal delay={0.1}>
-              <div className="bg-[#FBF8F5] border border-[#D9D1C7] rounded-[6px] overflow-hidden shadow-soft">
-                <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#E3DBD0]">
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-stone">Configuration</p>
-                    <p className="mt-1 font-serif text-[24px] text-ink">{current.title}</p>
-                  </div>
-                  {current.image && (
+              <div className="relative bg-ivory border border-[#D8D0C5] rounded-[6px] overflow-hidden min-h-[420px] sm:min-h-[560px] flex items-center justify-center">
+                {current.image ? (
+                  <>
+                    <img
+                      src={current.image}
+                      alt={`${current.title} - GRAVO THE CREST`}
+                      className="w-full h-full object-contain bg-white"
+                      loading="lazy"
+                    />
                     <button
                       onClick={() => setLightbox(current.image)}
-                      className="inline-flex items-center gap-2 text-[12px] text-stone hover:text-ink transition-colors px-3 py-2 border border-[#D9D1C7] rounded-[4px]"
+                      className="absolute top-4 right-4 h-10 w-10 inline-flex items-center justify-center rounded-full bg-white/90 border border-[#DDD5CA] text-ink hover:bg-white transition-colors"
+                      aria-label="Zoom floor plan"
                     >
                       <ZoomIn className="h-4 w-4" />
-                      <span className="hidden sm:inline">View larger</span>
                     </button>
-                  )}
-                </div>
-
-                <div className="aspect-[4/3] sm:aspect-[5/4] bg-[#F1EBE4] flex items-center justify-center p-6 sm:p-10 relative">
-                  {current.image ? (
-                    <button
-                      onClick={() => setLightbox(current.image)}
-                      className="w-full h-full cursor-zoom-in"
-                      aria-label={`Open ${current.title} in lightbox`}
-                    >
-                      <img src={current.image} alt={current.title} className="w-full h-full object-contain" />
-                    </button>
-                  ) : (
-                    <div className="text-center max-w-[420px] mx-auto">
-                      <div className="mx-auto mb-6 h-20 w-20 rounded-full border border-[#D3CABF] bg-[#F7F3EE] flex items-center justify-center">
-                        <FileImage className="h-8 w-8 text-[#A8A096]" strokeWidth={1.2} />
-                      </div>
-                      <p className="font-serif text-[28px] sm:text-[32px] text-ink leading-[1.2]">
-                        {current.label} Floor Plan
-                      </p>
-                      <p className="mt-4 text-[14px] leading-[1.8] text-stone">
-                        {current.note}
-                      </p>
-                      <div className="mt-8 inline-flex items-center gap-3 px-5 py-3 border border-dashed border-[#CFC6BB] rounded-[4px] text-[11px] tracking-[0.12em] uppercase text-stone">
-                        <span className="h-1.5 w-1.5 rounded-full bg-champagne" />
-                        Official plan coming soon
-                      </div>
+                  </>
+                ) : (
+                  <div className="text-center px-8 py-16 max-w-[360px]">
+                    <div className="mx-auto h-14 w-14 rounded-full bg-taupe flex items-center justify-center text-stone mb-5">
+                      <FileImage className="h-6 w-6" strokeWidth={1.2} />
                     </div>
-                  )}
-                </div>
-
-                <div className="px-5 sm:px-6 py-4 border-t border-[#E3DBD0] flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-[11px] text-stone">GRAVO THE CREST &bull; {brand.project.status}</p>
-                  <a
-                    href={`https://wa.me/${brand.company.whatsapp}?text=${encodeURIComponent(`Hello, I would like to request the ${current.label} floor plan for GRAVO THE CREST.`)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-[12px] font-medium text-ink hover:text-stone transition-colors"
-                  >
-                    Request floor plan on WhatsApp
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+                    <p className="font-serif text-[28px] text-ink">{current.label} Plan</p>
+                    <p className="mt-3 text-[13px] leading-[1.8] text-stone">
+                      Official {current.label} floor plan image will be placed here once provided by the client.
+                    </p>
+                    <p className="mt-6 inline-flex items-center gap-2 text-[10px] tracking-[0.18em] uppercase text-[#8A847D] border border-[#D6CDC2] px-3 py-2 rounded-[3px]">
+                      Awaiting official plan
+                    </p>
+                  </div>
+                )}
+                <div className="absolute bottom-4 left-4">
+                  <span className="inline-flex bg-white/90 border border-[#DDD5CA] text-[#5E5852] text-[10px] tracking-[0.14em] uppercase px-3 py-2 rounded-[3px]">
+                    {current.label} &middot; GRAVO THE CREST
+                  </span>
                 </div>
               </div>
             </Reveal>
           </div>
         </div>
+
+        <div className="mt-16 sm:mt-20 border-t border-[#D8D0C5] pt-12">
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+              <div>
+                <p className="label flex items-center gap-4 mb-5">
+                  <span className="inline-block h-px w-8 bg-[#AFA79D]" />
+                  Flat Walkthroughs
+                </p>
+                <h3 className="font-serif text-[clamp(30px,4vw,48px)] leading-[1.05] tracking-[-0.02em] text-ink">
+                  Walk through the <span className="italic text-[#6E665E]">space.</span>
+                </h3>
+              </div>
+              <p className="max-w-[420px] text-[14px] leading-[1.85] text-[#4E4945]">
+                Explore sample flat walkthrough videos. Tap play to view. Videos are shown in their original vertical format.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {walkthroughs.map((w, i) => (
+              <Reveal key={w.title} delay={i * 0.06}>
+                <article className="bg-ivory border border-[#D8D0C5] rounded-[6px] overflow-hidden">
+                  <div className="relative bg-[#141312] aspect-[9/16] max-h-[72vh] mx-auto flex items-center justify-center">
+                    <video
+                      className="h-full w-full object-contain bg-[#141312]"
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={w.poster}
+                      aria-label={`${w.title} walkthrough video`}
+                      onPlay={() => setPlaying((p) => ({ ...p, [w.title]: true }))}
+                    >
+                      <source src={w.src} type="video/mp4" />
+                    </video>
+                    {!playing[w.title] && (
+                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                        <div className="h-14 w-14 rounded-full bg-black/35 border border-white/40 backdrop-blur-sm flex items-center justify-center text-white">
+                          <Play className="h-5 w-5 ml-0.5" />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-[10px] tracking-[0.18em] uppercase text-stone mb-2">Walkthrough Video</p>
+                        <h4 className="font-serif text-[28px] leading-none text-ink">{w.title}</h4>
+                        <p className="mt-2 text-[13px] leading-[1.75] text-stone">{w.note}</p>
+                      </div>
+                      <span className="inline-flex shrink-0 text-[9px] tracking-[0.14em] uppercase text-[#7A746D] border border-[#D6CDC2] px-2.5 py-1.5 rounded-[3px]">3 BHK</span>
+                    </div>
+                    <p className="mt-4 text-[10px] tracking-[0.12em] uppercase text-[#A29A90]">Project walkthrough (artist's impression / sample flat video)</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Lightbox for when real plan image is set */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-[80] bg-black/85 flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[100] bg-[#1A1816]/95 flex items-center justify-center p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label="Floor plan viewer"
+          aria-label="Floor plan preview"
           onClick={() => setLightbox(null)}
         >
           <button
             onClick={() => setLightbox(null)}
-            className="absolute top-5 right-5 h-11 w-11 inline-flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 h-11 w-11 inline-flex items-center justify-center rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
           </button>
           <img
             src={lightbox}
-            alt="Floor plan"
-            className="max-w-full max-h-full object-contain rounded-[4px]"
+            alt="Floor plan enlarged view"
+            className="max-w-6xl w-full max-h-[88vh] object-contain bg-white rounded-[4px]"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

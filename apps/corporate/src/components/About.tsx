@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+﻿import { ArrowUpRight } from 'lucide-react'
 import { Reveal, RevealImage } from './Reveal'
 import { brand } from '../config'
 
@@ -14,13 +14,16 @@ export function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
           <RevealImage className="lg:col-span-5 order-2 lg:order-1">
             <div className="relative">
-              <div className="aspect-[4/5] rounded-[6px] overflow-hidden bg-[#D9D1C8]">
-                <img src={brand.images.about} alt="Contemporary residential architecture" className="h-full w-full object-cover" loading="lazy" />
+              <div className="aspect-[4/5] rounded-[6px] overflow-hidden bg-[#1A1816] border border-[#D8D0C5]">
+                <video className="h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={brand.media.heroPoster} aria-label="Entrance view at GRAVO THE CREST">
+                  <source src={brand.media.entrance} type="video/mp4" />
+                </video>
               </div>
               <div className="absolute -bottom-5 -right-3 sm:-right-6 bg-taupe/90 backdrop-blur-sm border border-white/60 px-5 py-4 rounded-[4px] shadow-soft max-w-[240px]">
                 <p className="font-serif text-[26px] leading-none text-ink italic">Creating Legacies</p>
                 <p className="mt-2 text-[10px] tracking-[0.2em] uppercase text-stone">The Gravo philosophy</p>
               </div>
+              <p className="mt-3 text-[10px] text-stone">Project media (artist's impression / representative visual).</p>
             </div>
           </RevealImage>
 

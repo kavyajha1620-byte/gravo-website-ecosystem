@@ -1,4 +1,4 @@
-import { company, getProject } from '@gravo/shared-config'
+﻿import { company, getProject } from '@gravo/shared-config'
 
 export const project = getProject('the-crest')!
 
@@ -16,6 +16,32 @@ export const brand = {
     reraQr: '/assets/images/rera-qr.jpeg', // EXACT client-supplied QR image. Do not regenerate/replace.
     reraPoster: '', // e.g. '/assets/images/rera-poster.jpg'
     brochure: '', // e.g. '/assets/documents/crest-brochure.pdf'
+  },
+  // Real project media supplied by client (Gravo Buildcon / Gravo The Crest).
+  // Videos are vertical (9:16) and are displayed in framed containers (no stretching).
+  media: {
+    heroVideo: '/assets/media/vid3.mp4', // building exterior at dusk
+    heroPoster: '/assets/images/building.jpeg', // official render fallback/poster
+    exteriorFacade: '/assets/media/vid5.mp4', // facade with oval windows
+    entrance: '/assets/media/vid9.mp4', // man walking to entrance
+    entranceReception: '/assets/media/vid11.mp4', // entrance, reception visible
+    gym: '/assets/media/vid1.mp4',
+    hall: '/assets/media/vid4.mp4',
+    kitchen: '/assets/media/vid6.mp4',
+    living: '/assets/media/vid7.mp4',
+    bedroom: '/assets/media/vid10.mp4',
+    logoIntro: '/assets/media/vid12.mp4',
+    flat01: '/assets/media/flat01-3bhk.mp4',
+    flat02: '/assets/media/flat02-3bhk.mp4',
+    livingPhoto: '/assets/media/pic1.jpeg',
+    posters: {
+      night: '/assets/media/pic2.jpeg',
+      newBeginnings: '/assets/media/pic3.jpeg',
+      amenitiesPrice: '/assets/media/pic4.jpeg',
+      address: '/assets/media/pic5.jpeg',
+      distances: '/assets/media/pic6.jpeg',
+      keyhole: '/assets/media/pic7.jpeg',
+    },
   },
   // Representative imagery sourced from the internet for initial UI.
   // These are NOT actual photographs of GRAVO THE CREST. Replace via this config.

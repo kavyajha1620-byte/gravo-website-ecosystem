@@ -1,4 +1,4 @@
-import { Reveal, RevealImage } from './Reveal'
+﻿import { Reveal, RevealImage } from './Reveal'
 import { brand } from '../config'
 
 export function VisionMission() {
@@ -30,7 +30,7 @@ export function VisionMission() {
           <Reveal delay={0.05}>
             <article className="bg-ivory border border-[#D9D1C7] rounded-[6px] overflow-hidden h-full flex flex-col">
               <RevealImage className="aspect-[16/9] bg-[#D9D1C8]">
-                <img src={brand.images.vision} alt="Refined interior representing the Gravo vision" className="h-full w-full object-cover" loading="lazy" />
+                <img src={brand.media.livingPhoto} alt="GRAVO THE CREST living and dining interior (project visual)" className="h-full w-full object-cover" loading="lazy" />
               </RevealImage>
               <div className="p-7 sm:p-9 flex-1">
                 <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-stone mb-4">Our Vision</p>
@@ -44,8 +44,10 @@ export function VisionMission() {
 
           <Reveal delay={0.1}>
             <article className="bg-ivory border border-[#D9D1C7] rounded-[6px] overflow-hidden h-full flex flex-col">
-              <RevealImage className="aspect-[16/9] bg-[#D9D1C8]">
-                <img src={brand.images.mission} alt="Contemporary architecture representing the Gravo mission" className="h-full w-full object-cover" loading="lazy" />
+              <RevealImage className="aspect-[16/9] bg-[#121110]">
+                <video className="h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={brand.media.heroPoster} aria-label="GRAVO THE CREST exterior facade video">
+                  <source src={brand.media.exteriorFacade} type="video/mp4" />
+                </video>
               </RevealImage>
               <div className="p-7 sm:p-9 flex-1">
                 <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-stone mb-4">Our Mission</p>
@@ -53,6 +55,7 @@ export function VisionMission() {
                 <p className="mt-5 text-[15px] leading-[1.9] text-[#4E4945] max-w-[480px]">
                   We are committed to creating well-planned residential developments that balance modern architecture with everyday comfort, delivering homes that reflect integrity in every detail.
                 </p>
+                <p className="mt-4 text-[10px] tracking-[0.12em] uppercase text-[#A29A90]">Project media (artist's impression)</p>
               </div>
             </article>
           </Reveal>
