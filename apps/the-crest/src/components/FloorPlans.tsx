@@ -1,30 +1,57 @@
 ﻿import { useState } from 'react'
-import { X, ZoomIn, FileImage, ArrowUpRight, Play } from 'lucide-react'
+import { X, ZoomIn, ArrowUpRight, Play } from 'lucide-react'
 import { Reveal } from './Reveal'
 import { brand } from '../config'
 
+type Room = { no: number; name: string; size: string }
 type Plan = {
   id: string
   label: string
   title: string
-  note: string
+  area: string
   image: string
+  imageAlt: string
+  rooms: Room[]
 }
 
 const plans: Plan[] = [
   {
     id: '2bhk',
     label: '2 BHK',
-    title: '2 BHK Floor Plan',
-    note: 'Official 2 BHK floor plan will be integrated from the client brochure.',
-    image: '',
+    title: '2 BHK',
+    area: 'Built-up Area 848.77 sq ft',
+    image: '/assets/media/plan-2bhk.jpeg',
+    imageAlt: '2 BHK floor plan - GRAVO THE CREST (built-up area 848.77 sq ft)',
+    rooms: [
+      { no: 1, name: 'Drawing/Dining', size: `19'-10" x 10'-6"` },
+      { no: 2, name: 'Kitchen', size: `10'-5" x 11'-0"` },
+      { no: 3, name: 'Balcony', size: `4'-0" wide` },
+      { no: 4, name: 'Bedroom', size: `10'-0" x 12'-0"` },
+      { no: 5, name: 'Toilet', size: `4'-6" x 8'-7"` },
+      { no: 6, name: 'Toilet', size: `4'-6" x 8'-7"` },
+      { no: 7, name: 'Bedroom', size: `10'-0" x 13'-0"` },
+    ],
   },
   {
     id: '3bhk',
     label: '3 BHK',
-    title: '3 BHK Floor Plan',
-    note: 'Official 3 BHK floor plan will be integrated from the client brochure.',
-    image: '',
+    title: '3 BHK',
+    area: 'Built-up Area 1159.55 sq ft',
+    image: '/assets/media/plan-3bhk.jpeg',
+    imageAlt: '3 BHK floor plan - GRAVO THE CREST (built-up area 1159.55 sq ft)',
+    rooms: [
+      { no: 1, name: 'Drawing', size: `10'-0" x 15'-0"` },
+      { no: 2, name: 'Dining', size: `13'-2" x 9'-0"` },
+      { no: 3, name: 'Bedroom', size: `13'-2" x 10'-0"` },
+      { no: 4, name: 'Balcony', size: `4'-0" wide` },
+      { no: 5, name: 'Kitchen', size: `9'-6" x 6'-0"` },
+      { no: 6, name: 'Bedroom', size: `13'-2" x 10'-0"` },
+      { no: 7, name: 'Balcony', size: `5'-0" wide` },
+      { no: 8, name: 'Toilet', size: `4'-7" x 7'-6"` },
+      { no: 9, name: 'Balcony', size: `5'-0" wide` },
+      { no: 10, name: 'Bedroom', size: `10'-0" x 13'-0"` },
+      { no: 11, name: 'Toilet', size: `6'-0" x 6'-0"` },
+    ],
   },
 ]
 
@@ -45,9 +72,15 @@ const walkthroughs = [
 
 export function FloorPlans() {
   const [active, setActive] = useState<Plan['id']>('2bhk')
-  const [lightbox, setLightbox] = useState<string | null>(null)
+  const [lightbox, setLightbox] = useState<Plan | null>(null)
+  const [zoom, setZoom] = useState(1)
   const [playing, setPlaying] = useState<Record<string, boolean>>({})
   const current = plans.find((p) => p.id === active)!
+
+  const openLightbox = (plan: Plan) => {
+    setLightbox(plan)
+    setZoom(1)
+  }
 
   return (
     <section id="floor-plans" className="bg-sand section-pad">
@@ -68,7 +101,7 @@ export function FloorPlans() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-[15px] leading-[1.9] text-[#4E4945] max-w-[360px]">
-                Explore the planning behind each residence. Official floor plan drawings will be added from the client brochure, alongside walkthrough videos of sample flats.
+                Explore the planning behind each residence. View the floor plan, room layout, and walkthrough videos for GRAVO THE CREST.
               </p>
             </Reveal>
 
@@ -92,8 +125,11 @@ export function FloorPlans() {
 
             <Reveal delay={0.2}>
               <div className="mt-10 pt-8 border-t border-[#D8D0C5]">
-                <p className="font-serif text-[28px] text-ink">{current.title}</p>
-                <p className="mt-3 text-[14px] leading-[1.85] text-stone max-w-[340px]">{current.note}</p>
+                <p className="font-serif text-[28px] text-ink">{current.title} Plan</p>
+                <p className="mt-2 text-[14px] leading-[1.85] text-stone">{current.area}</p>
+                <p className="mt-4 text-[14px] leading-[1.85] text-stone max-w-[340px]">
+                  Tap the plan to open it full screen and zoom in for details.
+                </p>
                 <a
                   href="#enquire"
                   onClick={(e) => {
@@ -111,41 +147,64 @@ export function FloorPlans() {
 
           <div className="lg:col-span-7 lg:col-start-6">
             <Reveal delay={0.1}>
-              <div className="relative bg-ivory border border-[#D8D0C5] rounded-[6px] overflow-hidden min-h-[420px] sm:min-h-[560px] flex items-center justify-center">
-                {current.image ? (
-                  <>
+              <div className="bg-ivory border border-[#D8D0C5] rounded-[6px] overflow-hidden">
+                <div className="relative bg-white">
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(current)}
+                    className="block w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                    aria-label={`Open ${current.label} floor plan full screen`}
+                  >
                     <img
                       src={current.image}
-                      alt={`${current.title} - GRAVO THE CREST`}
-                      className="w-full h-full object-contain bg-white"
+                      alt={current.imageAlt}
+                      className="block w-auto max-w-full h-auto max-h-[70vh] lg:max-h-[78vh] object-contain bg-white mx-auto"
                       loading="lazy"
                     />
-                    <button
-                      onClick={() => setLightbox(current.image)}
-                      className="absolute top-4 right-4 h-10 w-10 inline-flex items-center justify-center rounded-full bg-white/90 border border-[#DDD5CA] text-ink hover:bg-white transition-colors"
-                      aria-label="Zoom floor plan"
-                    >
-                      <ZoomIn className="h-4 w-4" />
-                    </button>
-                  </>
-                ) : (
-                  <div className="text-center px-8 py-16 max-w-[360px]">
-                    <div className="mx-auto h-14 w-14 rounded-full bg-taupe flex items-center justify-center text-stone mb-5">
-                      <FileImage className="h-6 w-6" strokeWidth={1.2} />
-                    </div>
-                    <p className="font-serif text-[28px] text-ink">{current.label} Plan</p>
-                    <p className="mt-3 text-[13px] leading-[1.8] text-stone">
-                      Official {current.label} floor plan image will be placed here once provided by the client.
-                    </p>
-                    <p className="mt-6 inline-flex items-center gap-2 text-[10px] tracking-[0.18em] uppercase text-[#8A847D] border border-[#D6CDC2] px-3 py-2 rounded-[3px]">
-                      Awaiting official plan
-                    </p>
+                  </button>
+                  <button
+                    onClick={() => openLightbox(current)}
+                    className="absolute top-4 right-4 h-10 w-10 inline-flex items-center justify-center rounded-full bg-white/92 border border-[#DDD5CA] text-ink hover:bg-white transition-colors shadow-soft"
+                    aria-label="Zoom floor plan"
+                  >
+                    <ZoomIn className="h-4 w-4" />
+                  </button>
+                  <div className="absolute bottom-4 left-4">
+                    <span className="inline-flex bg-white/92 border border-[#DDD5CA] text-[#5E5852] text-[10px] tracking-[0.14em] uppercase px-3 py-2 rounded-[3px]">
+                      {current.label} &middot; GRAVO THE CREST
+                    </span>
                   </div>
-                )}
-                <div className="absolute bottom-4 left-4">
-                  <span className="inline-flex bg-white/90 border border-[#DDD5CA] text-[#5E5852] text-[10px] tracking-[0.14em] uppercase px-3 py-2 rounded-[3px]">
-                    {current.label} &middot; GRAVO THE CREST
-                  </span>
+                </div>
+
+                <div className="px-5 sm:px-7 py-6 border-t border-[#DDD5CA] bg-[#FBF8F5]">
+                  <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+                    <div>
+                      <p className="font-serif text-[30px] leading-none text-ink">{current.title}</p>
+                      <p className="mt-2 text-[13px] text-stone">{current.area}</p>
+                    </div>
+                    <p className="text-[10px] tracking-[0.14em] uppercase text-[#8A847D]">Room details</p>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse min-w-[320px]">
+                      <thead>
+                        <tr className="border-b border-[#D8D0C5] text-[10px] tracking-[0.16em] uppercase text-stone">
+                          <th className="py-3 pr-4 font-semibold w-14">No.</th>
+                          <th className="py-3 pr-4 font-semibold">Room</th>
+                          <th className="py-3 font-semibold">Size</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {current.rooms.map((room) => (
+                          <tr key={`${current.id}-${room.no}-${room.name}`} className="border-b border-[#E7E0D7] last:border-b-0">
+                            <td className="py-3 pr-4 text-[13px] text-stone align-top">{room.no}</td>
+                            <td className="py-3 pr-4 text-[14px] text-ink align-top">{room.name}</td>
+                            <td className="py-3 text-[14px] text-[#4E4945] align-top whitespace-nowrap">{room.size}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
             </Reveal>
@@ -214,25 +273,60 @@ export function FloorPlans() {
 
       {lightbox && (
         <div
-          className="fixed inset-0 z-[100] bg-[#1A1816]/95 flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[100] bg-[#1A1816]/95 flex flex-col p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Floor plan preview"
           onClick={() => setLightbox(null)}
         >
-          <button
-            onClick={() => setLightbox(null)}
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 h-11 w-11 inline-flex items-center justify-center rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-            aria-label="Close"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          <img
-            src={lightbox}
-            alt="Floor plan enlarged view"
-            className="max-w-6xl w-full max-h-[88vh] object-contain bg-white rounded-[4px]"
-            onClick={(e) => e.stopPropagation()}
-          />
+          <div className="flex items-center justify-between gap-4 text-white mb-4">
+            <div>
+              <p className="text-[10px] tracking-[0.2em] uppercase text-white/60">{lightbox.label} Floor Plan</p>
+              <p className="font-serif text-[24px] leading-tight">{lightbox.title} <span className="text-white/70 text-[16px] font-sans">{lightbox.area}</span></p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={(e) => { e.stopPropagation(); setZoom((z) => Math.max(1, +(z - 0.25).toFixed(2))) }}
+                className="h-10 px-3 inline-flex items-center justify-center rounded-full text-white/85 hover:text-white hover:bg-white/10 transition-colors border border-white/15 text-sm"
+                aria-label="Zoom out"
+              >
+                −
+              </button>
+              <button
+                onClick={(e) => { e.stopPropagation(); setZoom(1) }}
+                className="h-10 px-3 inline-flex items-center justify-center rounded-full text-white/85 hover:text-white hover:bg-white/10 transition-colors border border-white/15 text-[11px] tracking-[0.08em] uppercase"
+                aria-label="Reset zoom"
+              >
+                {Math.round(zoom * 100)}%
+              </button>
+              <button
+                onClick={(e) => { e.stopPropagation(); setZoom((z) => Math.min(3, +(z + 0.25).toFixed(2))) }}
+                className="h-10 px-3 inline-flex items-center justify-center rounded-full text-white/85 hover:text-white hover:bg-white/10 transition-colors border border-white/15 text-sm"
+                aria-label="Zoom in"
+              >
+                +
+              </button>
+              <button
+                onClick={() => setLightbox(null)}
+                className="h-10 w-10 inline-flex items-center justify-center rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                aria-label="Close"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+          <div className="flex-1 overflow-auto rounded-[4px] bg-[#F7F4EF]" onClick={(e) => e.stopPropagation()}>
+            <div className="w-full min-h-full flex items-start justify-center p-2 sm:p-4">
+              <img
+                src={lightbox.image}
+                alt={lightbox.imageAlt}
+                className="max-w-none shrink-0 bg-white shadow-soft"
+                style={{ width: `${zoom * 100}%`, height: 'auto' }}
+                draggable={false}
+              />
+            </div>
+          </div>
+          <p className="mt-3 text-[11px] text-white/55 text-center">Tap + / − to zoom. Scroll to pan when zoomed.</p>
         </div>
       )}
     </section>
